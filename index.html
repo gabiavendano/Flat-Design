@@ -240,14 +240,12 @@
            EFECTOS EXCLUSIVOS: FRUTIGER AERO
            ========================================= */
         
-        /* Contenedor maestro de efectos Frutiger para ocultarlos en otros temas */
         .frutiger-only {
             display: none;
             pointer-events: none;
         }
         body.frutiger-aero .frutiger-only { display: block; }
 
-        /* 1. Destello de Sol (Lens Flare) */
         .f-sun {
             position: fixed;
             top: -150px; right: -150px;
@@ -257,7 +255,6 @@
             z-index: 0;
         }
         
-        /* 2. Rayos de luz rotatorios */
         .f-rays {
             position: fixed;
             top: -300px; right: -300px;
@@ -269,7 +266,6 @@
             -webkit-mask-image: radial-gradient(circle, black 20%, transparent 70%);
         }
 
-        /* 3. Abstract Swoosh (Curvas de cristal clásicas) */
         .f-swoosh {
             position: fixed;
             bottom: -20%; left: -10%;
@@ -282,7 +278,6 @@
             filter: blur(2px);
         }
 
-        /* 4. Burbujas con efecto "Wobble" (Temblor bajo el agua) */
         .aero-bubbles {
             opacity: 0; pointer-events: none;
             position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
@@ -299,7 +294,6 @@
             animation: floatWobble infinite ease-in;
         }
         
-        /* Tamaños y tiempos variados para realismo */
         .bubble:nth-child(1) { width: 90px; height: 90px; left: 10%; animation-duration: 12s; }
         .bubble:nth-child(2) { width: 150px; height: 150px; left: 35%; animation-duration: 18s; animation-delay: 2s; filter: blur(1px); }
         .bubble:nth-child(3) { width: 60px; height: 60px; left: 60%; animation-duration: 9s; animation-delay: 5s; }
@@ -335,7 +329,6 @@
 
         .nav-left { display: flex; align-items: center; gap: 2rem; }
 
-        /* Botones de Ventana tipo Vista (Solo Frutiger) */
         .window-controls {
             display: none;
             gap: 8px;
@@ -391,7 +384,6 @@
         .cta-button.secondary { background: var(--btn-sec-bg); color: var(--btn-sec-text); border: var(--btn-sec-border); box-shadow: var(--btn-sec-shadow); }
         .cta-button:hover { transform: translateY(-2px); filter: brightness(1.15); }
 
-        /* Brillo de Botón Frutiger/Aqua */
         .btn-glare {
             position: absolute; top: 0; left: 0; right: 0; height: 45%;
             background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.1) 100%);
@@ -424,7 +416,6 @@
         }
         .mockup:hover .watch-img { transform: scale(1.05); }
 
-        /* Capa de Brillo Diagonal para el Reloj */
         .screen-glare {
             position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
             background: linear-gradient(135deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 70%);
@@ -432,7 +423,6 @@
         }
         body.frutiger-aero .screen-glare { opacity: 1; }
         
-        /* Animación de brillo al pasar el mouse por el reloj */
         .mockup:hover .screen-glare {
             animation: glossSweep 1.5s ease-in-out;
         }
@@ -441,11 +431,73 @@
             100% { transform: translate(50%, 50%); }
         }
 
+        /* =========================================
+           7. RESPONSIVE DESIGN (NUEVO)
+           ========================================= */
+        @media (max-width: 768px) {
+            /* Navegación */
+            nav {
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            .nav-left {
+                justify-content: center;
+            }
+            .theme-switcher {
+                flex-direction: column;
+                gap: 0.5rem;
+                width: 100%;
+            }
+            select {
+                width: 100%;
+                max-width: 320px;
+            }
+
+            /* Contenedor Principal (Hero) */
+            .hero {
+                padding: 2rem 1.5rem;
+                gap: 2.5rem;
+            }
+            .text-content {
+                min-width: 100%;
+                text-align: center;
+            }
+            .text-content h2 {
+                font-size: 2.5rem; /* Título adaptado a móvil */
+            }
+            .text-content p {
+                font-size: 1rem;
+            }
+
+            /* Botones */
+            .actions {
+                justify-content: center;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .cta-button {
+                width: 100%;
+            }
+
+            /* Mockup / Reloj */
+            .product-visual {
+                min-width: 100%;
+            }
+            .mockup {
+                width: 100%;
+                max-width: 350px; /* Evita que crezca demasiado */
+                height: auto; /* Permite que el alto se adapte */
+                aspect-ratio: 45 / 52; /* Mantiene la proporción original */
+                padding: 1rem;
+            }
+        }
+
     </style>
 </head>
 <body>
 
-    <!-- CAPAS EXCLUSIVAS FRUTIGER AERO -->
     <div class="frutiger-only">
         <div class="f-sun"></div>
         <div class="f-rays"></div>
@@ -463,7 +515,6 @@
 
     <nav>
         <div class="nav-left">
-            <!-- Botones tipo Ventana Vista/7 -->
             <div class="window-controls">
                 <div class="win-btn win-close"></div>
                 <div class="win-btn win-min"></div>
