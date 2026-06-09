@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KronoWatch Chrono | Interfaces Temporales</title>
+    <style>
+        /* =========================================
+           1. ESTILO PRINCIPAL: FLAT DESIGN (Default)
+           ========================================= */
+        :root {
+            --bg-color: #f8f9fa;
+            --bg-image: none;
+            --bg-size: auto;
+            
+            --nav-bg: #ffffff;
+            --nav-text: #1a73e8;
+            --text-main: #202124;
+            --text-secondary: #5f6368;
+            
+            --card-bg: #ffffff;
+            
+            /* Botones Flat */
+            --btn-bg: #1a73e8;
+            --btn-text: #ffffff;
+            --btn-border: 2px solid #1a73e8;
+            --btn-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            
+            --btn-sec-bg: transparent;
+            --btn-sec-text: #1a73e8;
+            --btn-sec-border: 2px solid #1a73e8;
+            --btn-sec-shadow: none;
+            
+            --border-radius: 8px;
+            --box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
+            --product-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            
+            --product-bg: #ffffff;
+            --product-border: 1px solid #dadce0;
+            
+            --font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            --glass-border: none;
+            --backdrop: none;
+            --text-shadow: none;
+            
+            --img-filter: drop-shadow(0 10px 15px rgba(0,0,0,0.15));
+        }
+
+        /* =========================================
+           2. TEMA: FRUTIGER AERO (OVERLOAD - MÁXIMO DETALLE)
+           ========================================= */
+        body.frutiger-aero {
+            --bg-color: #0077ff;
+            /* Fondo base con césped y cielo */
+            --bg-image: url('https://upload.wikimedia.org/wikipedia/commons/3/36/Frutiger_Aero_Bubbles_And_Grass.jpg');
+            --bg-size: cover;
+            
+            /* Aero Glass Real: Borde blanco, sombras profundas, y el clásico corte de luz horizontal */
+            --nav-bg: linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.2) 49%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0.7) 100%);
+            --nav-text: #002244;
+            --text-main: #001f3f;
+            --text-secondary: #004080;
+            
+            /* Tarjeta de Cristal Esmerilado (Glassmorphism extremo) */
+            --card-bg: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.8) 0%, rgba(135,206,250,0.4) 100%);
+            
+            /* Botón "Start" de Windows Vista: Verde vibrante, glow extremo y hard-stop de luz */
+            --btn-bg: linear-gradient(180deg, #98ed4c 0%, #5cb811 49%, #3f8f00 50%, #7cfc00 100%);
+            --btn-text: #ffffff;
+            --btn-border: 1px solid #1a5000;
+            --btn-shadow: 0 0 15px rgba(112, 255, 0, 0.6), inset 0 2px 3px rgba(255, 255, 255, 0.9), inset 0 -10px 20px rgba(255,255,255,0.4);
+            
+            --btn-sec-bg: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(200,235,255,0.7) 49%, rgba(150,215,255,0.8) 50%, rgba(255,255,255,1) 100%);
+            --btn-sec-text: #004080;
+            --btn-sec-border: 1px solid #0066cc;
+            --btn-sec-shadow: 0 4px 10px rgba(0, 100, 200, 0.3), inset 0 1px 2px rgba(255,255,255,1);
+            
+            --border-radius: 12px;
+            --box-shadow: 0 15px 35px rgba(0, 50, 100, 0.4), inset 0 1px 0px rgba(255,255,255,0.9), inset 0 -1px 0px rgba(0,0,0,0.1);
+            --product-shadow: 0 30px 60px rgba(0, 40, 100, 0.5), inset 0 0 40px rgba(255,255,255,1), 0 0 20px rgba(255,255,255,0.5);
+            
+            --product-bg: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(135,206,250,0.2) 100%);
+            --product-border: 2px solid rgba(255,255,255,0.8);
+            
+            --font-family: 'Segoe UI', 'Frutiger', 'Trebuchet MS', sans-serif;
+            --glass-border: 1px solid rgba(255,255,255,0.6);
+            --backdrop: blur(15px) saturate(180%);
+            --text-shadow: 0 2px 4px rgba(255,255,255,0.9);
+            
+            --img-filter: drop-shadow(0 20px 30px rgba(0,50,150,0.6)) contrast(1.1) brightness(1.1);
+        }
+
+        /* =========================================
+           3. TEMA: LIQUID GLASS (Apple Aqua 2000s)
+           ========================================= */
+        body.liquid-glass {
+            --bg-color: #e5e5e5;
+            --bg-image: repeating-linear-gradient(0deg, #f0f0f0, #f0f0f0 2px, #e6e6e6 2px, #e6e6e6 4px);
+            --bg-size: auto;
+            --nav-bg: linear-gradient(180deg, #fcfcfc 0%, #dfdfdf 100%);
+            --nav-text: #333333;
+            --text-main: #222222;
+            --text-secondary: #555555;
+            --card-bg: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(230,230,230,0.9) 100%);
+            --btn-bg: linear-gradient(180deg, #7dcaff 0%, #46a1ff 40%, #005ce6 50%, #0080ff 100%);
+            --btn-text: #ffffff;
+            --btn-border: 1px solid #003685;
+            --btn-shadow: 0 3px 5px rgba(0,0,0,0.4), inset 0px 1px 1px rgba(255,255,255,0.7);
+            --btn-sec-bg: linear-gradient(180deg, #ffffff 0%, #e6e6e6 40%, #cccccc 50%, #e0e0e0 100%);
+            --btn-sec-text: #333333;
+            --btn-sec-border: 1px solid #999999;
+            --btn-sec-shadow: 0 3px 5px rgba(0,0,0,0.2), inset 0px 1px 1px rgba(255,255,255,0.9);
+            --border-radius: 20px;
+            --box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255,255,255,1);
+            --product-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 2px 5px rgba(255,255,255,1);
+            --product-bg: #ffffff;
+            --product-border: 4px solid #dcdcdc;
+            --font-family: 'Lucida Grande', 'Helvetica Neue', Helvetica, sans-serif;
+            --glass-border: 1px solid #a0a0a0;
+            --backdrop: none;
+            --text-shadow: 0 1px 1px rgba(255,255,255,1);
+            --img-filter: drop-shadow(0 20px 15px rgba(0,0,0,0.4)) contrast(1.15);
+        }
+
+        /* =========================================
+           4. TEMA: HACKER (Terminal / Matrix)
+           ========================================= */
+        body.hacker {
+            --bg-color: #050505;
+            --bg-image: repeating-linear-gradient(0deg, #050505, #050505 2px, #001100 2px, #001100 4px);
+            --bg-size: auto;
+            --nav-bg: #000000;
+            --nav-text: #00ff00;
+            --text-main: #00ff00;
+            --text-secondary: #00aa00;
+            --card-bg: #000000;
+            --btn-bg: #000000;
+            --btn-text: #00ff00;
+            --btn-border: 2px solid #00ff00;
+            --btn-shadow: 0 0 15px rgba(0, 255, 0, 0.3);
+            --btn-sec-bg: #003300;
+            --btn-sec-text: #00ff00;
+            --btn-sec-border: 2px dashed #00aa00;
+            --btn-sec-shadow: none;
+            --border-radius: 0px;
+            --box-shadow: 0 0 20px rgba(0, 255, 0, 0.15);
+            --product-shadow: 0 0 40px rgba(0, 255, 0, 0.3), inset 0 0 20px rgba(0, 255, 0, 0.2);
+            --product-bg: #000000;
+            --product-border: 2px solid #00ff00;
+            --font-family: 'Courier New', Courier, monospace;
+            --glass-border: 1px solid #00ff00;
+            --backdrop: none;
+            --text-shadow: 0 0 5px #00ff00;
+            --img-filter: grayscale(1) sepia(1) hue-rotate(65deg) saturate(5) contrast(1.5) brightness(0.8) drop-shadow(0 0 15px #00ff00);
+        }
+
+        /* =========================================
+           5. TEMA: NEUMORFISMO
+           ========================================= */
+        body.neumorphism {
+            --bg-color: #e0e5ec;
+            --bg-image: none;
+            --nav-bg: #e0e5ec;
+            --nav-text: #5f6368;
+            --text-main: #3c4043;
+            --text-secondary: #70757a;
+            --btn-bg: #e0e5ec;
+            --btn-text: #1a73e8;
+            --btn-border: none;
+            --btn-shadow: 8px 8px 16px #a3b1c6, -8px -8px 16px #ffffff;
+            --btn-sec-bg: #e0e5ec;
+            --btn-sec-text: #70757a;
+            --btn-sec-border: none;
+            --btn-sec-shadow: inset 6px 6px 12px #a3b1c6, inset -6px -6px 12px #ffffff;
+            --border-radius: 30px;
+            --box-shadow: 15px 15px 30px #a3b1c6, -15px -15px 30px #ffffff;
+            --product-shadow: inset 15px 15px 30px #a3b1c6, inset -15px -15px 30px #ffffff;
+            --product-bg: #e0e5ec;
+            --product-border: none;
+            --font-family: Arial, sans-serif;
+            --glass-border: none;
+            --backdrop: none;
+            --img-filter: drop-shadow(10px 10px 20px #a3b1c6) grayscale(20%) contrast(0.9);
+        }
+
+        /* =========================================
+           6. TEMA: CYBERPUNK 2077
+           ========================================= */
+        body.cyberpunk {
+            --bg-color: #060112;
+            --bg-image: linear-gradient(rgba(0, 255, 255, 0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 0, 255, 0.15) 1px, transparent 1px);
+            --bg-size: 40px 40px;
+            --nav-bg: #000000;
+            --nav-text: #39ff14;
+            --text-main: #00ffff;
+            --text-secondary: #ff00ff;
+            --btn-bg: #00ffff;
+            --btn-text: #000000;
+            --btn-border: 2px solid #00ffff;
+            --btn-shadow: 0 0 25px #00ffff;
+            --btn-sec-bg: transparent;
+            --btn-sec-text: #ff00ff;
+            --btn-sec-border: 2px solid #ff00ff;
+            --btn-sec-shadow: 0 0 15px rgba(255, 0, 255, 0.5), inset 0 0 10px #ff00ff;
+            --border-radius: 0px;
+            --box-shadow: 0 0 30px rgba(255, 0, 255, 0.4);
+            --product-shadow: 0 0 50px #ff00ff, inset 0 0 30px #00ffff;
+            --product-bg: rgba(0, 0, 0, 0.8);
+            --product-border: 4px solid #ff00ff;
+            --font-family: 'Courier New', monospace;
+            --glass-border: 2px solid #ff00ff;
+            --backdrop: blur(5px);
+            --img-filter: hue-rotate(130deg) saturate(3) brightness(1.3) drop-shadow(0 0 25px #00ffff);
+        }
+
+        /* =========================================
+           ESTILOS GLOBALES DE ESTRUCTURA
+           ========================================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            transition: background 0.6s ease, color 0.6s ease, box-shadow 0.6s ease, 
+                        border-radius 0.6s ease, border-color 0.6s ease, text-shadow 0.6s ease, filter 0.6s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: var(--bg-image);
+            background-size: var(--bg-size);
+            background-attachment: fixed;
+            background-position: center bottom;
+            font-family: var(--font-family);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* =========================================
+           EFECTOS EXCLUSIVOS: FRUTIGER AERO
+           ========================================= */
+        
+        /* Contenedor maestro de efectos Frutiger para ocultarlos en otros temas */
+        .frutiger-only {
+            display: none;
+            pointer-events: none;
+        }
+        body.frutiger-aero .frutiger-only { display: block; }
+
+        /* 1. Destello de Sol (Lens Flare) */
+        .f-sun {
+            position: fixed;
+            top: -150px; right: -150px;
+            width: 600px; height: 600px;
+            background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(200,240,255,0.6) 20%, transparent 60%);
+            box-shadow: 0 0 100px 50px rgba(255,255,255,0.4);
+            z-index: 0;
+        }
+        
+        /* 2. Rayos de luz rotatorios */
+        .f-rays {
+            position: fixed;
+            top: -300px; right: -300px;
+            width: 900px; height: 900px;
+            background: repeating-conic-gradient(from 0deg, rgba(255,255,255,0.2) 0deg 15deg, transparent 15deg 30deg);
+            animation: spin 60s linear infinite;
+            z-index: 0;
+            mask-image: radial-gradient(circle, black 20%, transparent 70%);
+            -webkit-mask-image: radial-gradient(circle, black 20%, transparent 70%);
+        }
+
+        /* 3. Abstract Swoosh (Curvas de cristal clásicas) */
+        .f-swoosh {
+            position: fixed;
+            bottom: -20%; left: -10%;
+            width: 120%; height: 60vh;
+            background: linear-gradient(to top, rgba(255,255,255,0.3), transparent);
+            border-top: 2px solid rgba(255,255,255,0.6);
+            border-radius: 50% 50% 0 0;
+            transform: rotate(-5deg);
+            z-index: 0;
+            filter: blur(2px);
+        }
+
+        /* 4. Burbujas con efecto "Wobble" (Temblor bajo el agua) */
+        .aero-bubbles {
+            opacity: 0; pointer-events: none;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+            transition: opacity 0.8s ease;
+        }
+        body.frutiger-aero .aero-bubbles { opacity: 1; }
+        
+        .bubble {
+            position: absolute; bottom: -100px;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9) 0%, rgba(200,240,255,0.2) 60%, rgba(255,255,255,0.6) 100%);
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.8);
+            box-shadow: inset 0 0 20px rgba(255,255,255,0.9), 0 10px 20px rgba(0,100,200,0.3);
+            animation: floatWobble infinite ease-in;
+        }
+        
+        /* Tamaños y tiempos variados para realismo */
+        .bubble:nth-child(1) { width: 90px; height: 90px; left: 10%; animation-duration: 12s; }
+        .bubble:nth-child(2) { width: 150px; height: 150px; left: 35%; animation-duration: 18s; animation-delay: 2s; filter: blur(1px); }
+        .bubble:nth-child(3) { width: 60px; height: 60px; left: 60%; animation-duration: 9s; animation-delay: 5s; }
+        .bubble:nth-child(4) { width: 120px; height: 120px; left: 85%; animation-duration: 15s; animation-delay: 1s; }
+        .bubble:nth-child(5) { width: 40px; height: 40px; left: 25%; animation-duration: 7s; animation-delay: 3s; }
+        .bubble:nth-child(6) { width: 200px; height: 200px; left: 70%; animation-duration: 22s; animation-delay: 6s; filter: blur(3px); z-index: -1; opacity: 0.5;}
+
+        @keyframes floatWobble {
+            0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+            10% { opacity: 1; }
+            50% { transform: translateY(-60vh) translateX(40px) scale(1.05); }
+            90% { opacity: 1; }
+            100% { transform: translateY(-120vh) translateX(-30px) scale(1.1); opacity: 0; }
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* =========================================
+           ESTRUCTURA DE NAVEGACIÓN Y HERO
+           ========================================= */
+        nav {
+            background: var(--nav-bg);
+            color: var(--nav-text);
+            padding: 1.2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: var(--glass-border);
+            backdrop-filter: var(--backdrop);
+            -webkit-backdrop-filter: var(--backdrop);
+            box-shadow: var(--box-shadow);
+            position: sticky; top: 0; z-index: 100;
+        }
+
+        .nav-left { display: flex; align-items: center; gap: 2rem; }
+
+        /* Botones de Ventana tipo Vista (Solo Frutiger) */
+        .window-controls {
+            display: none;
+            gap: 8px;
+        }
+        body.frutiger-aero .window-controls { display: flex; }
+        
+        .win-btn {
+            width: 16px; height: 16px; border-radius: 50%;
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.8), 0 2px 4px rgba(0,0,0,0.3);
+            border: 1px solid rgba(0,0,0,0.2);
+            position: relative;
+        }
+        .win-btn::after {
+            content: ''; position: absolute; top: 10%; left: 15%; width: 70%; height: 40%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.9), transparent);
+            border-radius: 10px 10px 0 0;
+        }
+        .win-close { background: radial-gradient(circle at 30% 30%, #ff6b6b, #c0392b); }
+        .win-min { background: radial-gradient(circle at 30% 30%, #feca57, #f39c12); }
+        .win-max { background: radial-gradient(circle at 30% 30%, #1dd1a1, #10ac84); }
+
+        nav h1 { font-size: 1.8rem; font-weight: 800; text-shadow: var(--text-shadow); }
+
+        .theme-switcher { display: flex; align-items: center; gap: 1rem; }
+        .theme-switcher label { font-size: 0.95rem; font-weight: bold; color: var(--text-secondary); text-transform: uppercase; text-shadow: var(--text-shadow); }
+
+        select {
+            padding: 0.6rem 1.2rem; font-size: 0.95rem; border-radius: var(--border-radius);
+            border: var(--product-border); background: var(--card-bg); color: var(--text-main);
+            outline: none; cursor: pointer; font-family: inherit; box-shadow: var(--box-shadow); font-weight: 600;
+            backdrop-filter: var(--backdrop);
+        }
+
+        .hero {
+            max-width: 1300px; margin: 0 auto; padding: 5rem 2rem;
+            display: flex; align-items: center; justify-content: space-between; gap: 4rem;
+            flex-wrap: wrap; position: relative; z-index: 10;
+        }
+
+        .text-content { flex: 1; min-width: 400px; }
+        .tagline { color: var(--nav-text); font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.5rem; display: block; font-size: 0.95rem; text-shadow: var(--text-shadow); }
+        .text-content h2 { font-size: 4.5rem; margin-bottom: 1.5rem; line-height: 1.1; font-weight: 800; text-shadow: var(--text-shadow); }
+        .text-content p { font-size: 1.15rem; color: var(--text-main); margin-bottom: 2.5rem; line-height: 1.7; text-shadow: var(--text-shadow); font-weight: 500;}
+
+        /* BOTONES */
+        .actions { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+        .cta-button {
+            position: relative; padding: 1.1rem 2.2rem; font-size: 1rem; font-weight: bold;
+            border-radius: var(--border-radius); cursor: pointer; text-transform: uppercase;
+            letter-spacing: 0.5px; overflow: hidden; transition: transform 0.2s ease, filter 0.2s ease, background 0.6s ease;
+        }
+        .cta-button.primary { background: var(--btn-bg); color: var(--btn-text); border: var(--btn-border); box-shadow: var(--btn-shadow); text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
+        .cta-button.secondary { background: var(--btn-sec-bg); color: var(--btn-sec-text); border: var(--btn-sec-border); box-shadow: var(--btn-sec-shadow); }
+        .cta-button:hover { transform: translateY(-2px); filter: brightness(1.15); }
+
+        /* Brillo de Botón Frutiger/Aqua */
+        .btn-glare {
+            position: absolute; top: 0; left: 0; right: 0; height: 45%;
+            background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.1) 100%);
+            border-radius: var(--border-radius) var(--border-radius) 15px 15px; pointer-events: none;
+            opacity: 0; transition: opacity 0.5s ease;
+        }
+        body.frutiger-aero .btn-glare, body.liquid-glass .btn-glare { opacity: 1; }
+
+        /* Hacker */
+        .hacker-cursor { display: none; animation: blink 1s step-end infinite; }
+        body.hacker .hacker-cursor { display: inline; }
+        @keyframes blink { 50% { opacity: 0; } }
+        body.hacker .cta-button:hover { background: #00ff00; color: #000000; }
+
+        /* VITRINA (MOCKUP) */
+        .product-visual { flex: 1; display: flex; justify-content: center; align-items: center; min-width: 400px; }
+        
+        .mockup {
+            width: 450px; height: 520px; background: var(--product-bg);
+            border-radius: var(--border-radius); box-shadow: var(--product-shadow);
+            border: var(--product-border); position: relative; overflow: hidden;
+            display: flex; align-items: center; justify-content: center; padding: 1.5rem;
+            backdrop-filter: var(--backdrop); -webkit-backdrop-filter: var(--backdrop);
+        }
+
+        .watch-img {
+            width: 100%; height: 100%; object-fit: cover;
+            border-radius: calc(var(--border-radius) - 5px);
+            filter: var(--img-filter); transition: filter 0.7s ease, transform 0.5s ease; z-index: 2;
+        }
+        .mockup:hover .watch-img { transform: scale(1.05); }
+
+        /* Capa de Brillo Diagonal para el Reloj */
+        .screen-glare {
+            position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(135deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 70%);
+            pointer-events: none; opacity: 0; z-index: 5; transition: opacity 0.6s ease;
+        }
+        body.frutiger-aero .screen-glare { opacity: 1; }
+        
+        /* Animación de brillo al pasar el mouse por el reloj */
+        .mockup:hover .screen-glare {
+            animation: glossSweep 1.5s ease-in-out;
+        }
+        @keyframes glossSweep {
+            0% { transform: translate(-50%, -50%); }
+            100% { transform: translate(50%, 50%); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- CAPAS EXCLUSIVAS FRUTIGER AERO -->
+    <div class="frutiger-only">
+        <div class="f-sun"></div>
+        <div class="f-rays"></div>
+        <div class="f-swoosh"></div>
+    </div>
+
+    <div class="aero-bubbles">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+    </div>
+
+    <nav>
+        <div class="nav-left">
+            <!-- Botones tipo Ventana Vista/7 -->
+            <div class="window-controls">
+                <div class="win-btn win-close"></div>
+                <div class="win-btn win-min"></div>
+                <div class="win-btn win-max"></div>
+            </div>
+            <h1>KronoWatch<span class="hacker-cursor">_</span></h1>
+        </div>
+
+        <div class="theme-switcher">
+            <label for="themeSelector">Interfaz OS:</label>
+            <select id="themeSelector">
+                <option value="flat">Flat Design (Actual)</option>
+                <option value="frutiger-aero">Frutiger Aero (2007)</option>
+                <option value="liquid-glass">Liquid Glass / Aqua (2001)</option>
+                <option value="hacker">Terminal Hacker (1995)</option>
+                <option value="neumorphism">Neumorfismo</option>
+                <option value="cyberpunk">Cyberpunk 2077</option>
+            </select>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="text-content">
+            <span class="tagline">Colección Chrono Elite</span>
+            <h2>Ingeniería analógica.<br>Ecosistema mutable.</h2>
+            <p>El KronoWatch combina la complejidad milimétrica de la relojería tradicional con un dial de cristal adaptativo único en el mundo. Su entorno estructural está diseñado para mimetizarse con tu identidad. Pasa de un entorno corporativo puro a la época dorada de las burbujas web, interactuando físicamente con su entorno.</p>
+            
+            <div class="actions">
+                <button class="cta-button primary">
+                    <span class="btn-glare"></span>
+                    Agregar al Carrito
+                </button>
+                <button class="cta-button secondary">
+                    <span class="btn-glare"></span>
+                    Comprar Ahora
+                </button>
+            </div>
+        </div>
+        
+        <div class="product-visual">
+            <div class="mockup">
+                <img class="watch-img" src="https://www.relojes.com/cdn/shop/articles/para-que-sirven-los-relojes-pequenos-dentro-del-reloj.jpg?v=1736558269&width=1920" alt="KronoWatch Chrono Elite">
+                <div class="screen-glare"></div>
+            </div>
+        </div>
+    </header>
+
+    <script>
+        const themeSelector = document.getElementById('themeSelector');
+        
+        themeSelector.addEventListener('change', (e) => {
+            document.body.className = ''; 
+            const selectedTheme = e.target.value;
+            if (selectedTheme !== 'flat') {
+                document.body.classList.add(selectedTheme);
+            }
+        });
+    </script>
+
+</body>
+</html>
